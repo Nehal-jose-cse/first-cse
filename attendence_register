@@ -1,0 +1,130 @@
+subjects = {}
+
+
+def add_subject():
+    name = input("Enter subject name: ")
+
+    total = int(input("Total classes conducted: "))
+    attended = int(input("Classes attended: "))
+
+    subjects[name] = {
+        "total": total,
+        "attended": attended
+    }
+
+    print("Subject added successfully!")
+    print("\n")
+
+
+def calculate_percentage(attended, total):
+    if total == 0:
+        return 0
+
+    return (attended / total) * 100
+
+
+def check_attendance():
+
+    if len(subjects) == 0:
+        print("No subjects found.\n")
+        return
+
+    print("\n")
+    print(".-.-.-.-.-.-.-.-.- ATTENDANCE REPORT(by abc) .-.-.-.-.-.-.-.-.-")
+
+    for subject, data in subjects.items():
+
+        percentage = calculate_percentage(
+            data["attended"],
+            data["total"]
+        )
+
+        print(f"\nSubject: {subject}")
+        print(f"Total Classes: {data['total']}")
+        print(f"Attended Classes: {data['attended']}")
+        print(f"Attendance: {percentage:.2f}%")
+
+        if percentage >= 75:
+            print("Status = You are safe .........")
+
+        else:
+            print("Status = Attendance shortage .......... Please improve it")
+
+            required = 0
+            attended = data["attended"]
+            total = data["total"]
+
+            while (attended / total) * 100 < 75:
+                attended += 1
+                total += 1
+                required += 1
+
+            print(
+                f"Attend next {required} classes continuously to reach 75%."
+            )
+
+
+def update_subject():
+
+    name = input("Enter subject name to update: ")
+
+    if name not in subjects:
+        print("Subject not found.")
+        return
+
+    extra_total = int(input("Additional classes conducted: "))
+    extra_attended = int(input("Additional classes attended: "))
+
+    subjects[name]["total"] += extra_total
+    subjects[name]["attended"] += extra_attended
+
+    print("Updated successfully!")
+    print("\n")
+
+
+def view_subjects():
+
+    if len(subjects) == 0:
+        print("No subjects available.")
+        return
+
+    print("\nSubjects:")
+
+    for subject in subjects:
+        print("---", subject)
+
+    print()
+
+
+while True:
+
+    print("========== ATTENDANCE SYSTEM ==========")
+    print("1. Add Subject")
+    print("2. Update Subject")
+    print("3. View Subjects")
+    print("4. Attendance Report")
+    print("5. Exit")
+
+    choice = input(
+        "Enter your required choice from the list given above: "
+    )
+
+    if choice == "1":
+        add_subject()
+
+    elif choice == "2":
+        update_subject()
+
+    elif choice == "3":
+        view_subjects()
+
+    elif choice == "4":
+        check_attendance()
+
+    elif choice == "5":
+        print("Thank you for viewing my project.")
+        break
+
+    else:
+        print("Invalid choice.")
+        print("\n")

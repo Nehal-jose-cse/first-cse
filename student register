@@ -1,0 +1,177 @@
+students = {}
+
+def average(student):
+    return (student["maths"] + student["python"] + student["chemistry"]) / 3
+
+def grade(avg):
+    if avg >= 90:
+        return "S"
+    elif avg >= 80:
+        return "A+"
+    elif avg >= 70:
+        return "A"
+    elif avg >= 60:
+        return "B+"
+    elif avg >= 50:
+        return "B"
+    elif avg >= 40:
+        return "C"
+    else:
+        return "F"
+
+def add_student():
+    roll = input("Enter roll number: ")
+    if roll in students:
+        print("Student already exists")
+        return
+    name = input("Enter name: ")
+    maths = int(input("Enter maths mark: "))
+    python_mark = int(input("Enter python mark: "))
+    chemistry = int(input("Enter chemistry mark: "))
+    attendance = float(input("Enter attendance percentage: "))
+    students[roll] = {"name": name, "maths": maths, "python": python_mark, "chemistry": chemistry, "attendance": attendance}
+    print("Student added successfully")
+
+def view_students():
+    if len(students) == 0:
+        print("No student records found")
+        return
+    for roll, student in students.items():
+        avg = average(student)
+        print(f"""----------------------------
+Roll Number : {roll}
+Name : {student["name"]}
+Maths : {student["maths"]}
+Python : {student["python"]}
+Chemistry : {student["chemistry"]}
+Attendance : {student["attendance"]}%
+Average : {avg:.2f}
+Grade : {grade(avg)}
+""")
+
+def search_student():
+    roll = input("Enter roll number: ")
+    if roll not in students:
+        print("Student not found")
+        return
+    s = students[roll]
+    avg = average(s)
+    print(f"""----------------------------
+Student Details
+----------------------------
+Name : {s["name"]}
+Maths : {s["maths"]}
+Python : {s["python"]}
+Chemistry : {s["chemistry"]}
+Attendance : {s["attendance"]}%
+Average : {avg:.2f}
+Grade : {grade(avg)}
+""")
+
+def update_student():
+    roll = input("Enter roll number: ")
+    if roll not in students:
+        print("Student not found")
+        return
+    print("Enter new details")
+    students[roll]["maths"] = int(input("Maths mark: "))
+    students[roll]["python"] = int(input("Python mark: "))
+    students[roll]["chemistry"] = int(input("Chemistry mark: "))
+    students[roll]["attendance"] = float(input("Attendance percentage: "))
+    print("Record updated")
+
+def delete_student():
+    roll = input("Enter roll number: ")
+    if roll not in students:
+        print("Student not found")
+        return
+    del students[roll]
+    print("Student removed")
+
+def attendance_report():
+    if len(students) == 0:
+        print("No student records found")
+        return
+    for roll, student in students.items():
+        status = "Attendance OK" if student["attendance"] >= 75 else "Attendance shortage"
+        print(f"""Name : {student["name"]}
+Attendance : {student["attendance"]}%
+Status : {status}
+""")
+
+def topper():
+    if len(students) == 0:
+        print("No student records found")
+        return
+    highest = 0
+    topper_name = ""
+    topper_roll = ""
+    for roll, student in students.items():
+        avg = average(student)
+        if avg > highest:
+            highest = avg
+            topper_name = student["name"]
+            topper_roll = roll
+    print(f"""----------------------------
+Highest Mark Scorer
+----------------------------
+Roll Number : {topper_roll}
+Name : {topper_name}
+Average : {highest:.2f}
+Grade : {grade(highest)}
+""")
+
+def rank_list():
+    if len(students) == 0:
+        print("No student records found")
+        return
+    ranking = []
+    for roll, student in students.items():
+        ranking.append([average(student), student["name"], roll])
+    ranking.sort(reverse=True)
+    print("Rank List")
+    print("----------------------------")
+    rank = 1
+    for item in ranking:
+        print(f"{rank}. {item[1]} (Roll {item[2]}) Average = {item[0]:.2f}")
+        rank += 1
+
+while True:
+    print("""
+=================================
+STUDENT RECORD MANAGEMENT SYSTEM
+=================================
+1. Add Student
+2. View Students
+3. Search Student
+4. Update Student
+5. Delete Student
+6. Attendance Report
+7. Highest Mark Scorer
+8. Rank List
+9. Exit
+""")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        view_students()
+    elif choice == "3":
+        search_student()
+    elif choice == "4":
+        update_student()
+    elif choice == "5":
+        delete_student()
+    elif choice == "6":
+        attendance_report()
+    elif choice == "7":
+        topper()
+    elif choice == "8":
+        rank_list()
+    elif choice == "9":
+        print("Program ended")
+        break
+    else:
+        print("Invalid choice")
